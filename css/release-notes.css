@@ -1,0 +1,12 @@
+#wd-release-notes{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min( calc(100% - 32px), 440px);max-height:85vh;max-height:85dvh;overflow:auto;padding:24px;border:1px solid #d4b36a;border-radius:20px;background:#14251c;color:#e7eee8;box-shadow:0 18px 65px #0009;text-align:left;font:inherit;color-scheme:dark;}
+#wd-release-notes::backdrop{background:rgba(3,12,8,.78)}
+#wd-release-notes[open]{animation:wd-release-in .25s ease-out both}
+#wd-release-notes .wd-release-kicker{font-size:11px;letter-spacing:.14em;color:#a7bbaa}
+#wd-release-notes h2{color:#e8c16c;font-size:clamp(20px,5vw,26px);margin:12px 0 16px;line-height:1.2}
+#wd-release-notes p{font-weight:600;margin:0 0 10px}
+#wd-release-notes ul{padding-left:20px;margin:0 0 24px;line-height:1.5}
+#wd-release-notes li{margin:8px 0}
+#wd-release-notes button{display:block;width:100%;min-height:48px;border:1px solid #d4b36a;border-radius:12px;background:#d4b36a;color:#14251c;font-weight:700;font-size:16px}
+#wd-release-notes button:focus-visible{outline:2px solid #f5df9e;outline-offset:3px}
+@keyframes wd-release-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#wd-release-notes[open]{animation:none}}
