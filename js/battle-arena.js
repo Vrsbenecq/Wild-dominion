@@ -15,7 +15,7 @@
   el.querySelector('[data-exit]').onclick=()=>mode==='expedition'?expeditionExit():go('Play');
   el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(busy)return;const scroll=el.querySelector('.wd-arena-hand').scrollLeft;chosen=Number(b.dataset.pick);draw(mode,m,hab,title,commit);app.querySelector('.wd-arena-hand').scrollLeft=scroll;});
   el.querySelector('[data-inspect]').onclick=()=>{if(!c)return;const d=document.createElement('dialog');d.className='wd-arena-inspect';d.innerHTML=card(c)+'<button class="gold">Done</button>';document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();};
-  el.querySelector('[data-commit]').onclick=()=>{if(busy||!c||current.m!==m||current.round!==round)return;busy=true;el.querySelector('[data-commit]').disabled=true;try{commit(chosen);}finally{busy=false;}};
+  el.querySelector('[data-commit]').onclick=()=>{if(busy||!c||current.m!==m||current.round!==round)return;busy=true;el.querySelector('[data-commit]').disabled=true;try{if(typeof window.wdCinematicCommit==='function')window.wdCinematicCommit(current,c,chosen);else commit(chosen);}finally{busy=false;}};
  }
  battleView=function(){if(match&&!match.done)return draw('casual',match,match.hab,'Wild Battle',play);current=null;return original.casual();};
  rkView=function(){const m=rk().match;if(m)return draw('ranked',m,m.hab,m.promotion?'Promotion Battle':'Ranked Battle',rkPlay);current=null;return original.ranked();};
