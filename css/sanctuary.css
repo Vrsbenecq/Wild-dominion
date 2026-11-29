@@ -10,3 +10,6 @@
 #wd-sanctuary .wd-san-hero p{margin:5px 0}
 #wd-sanctuary .wd-san-hero h3{margin:4px 0}
 #wd-sanctuary{max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+
+#wd-sanctuary .wd-san-hero > div {height:130px!important;max-height:130px!important;overflow:hidden!important;position:relative!important;}
+#wd-sanctuary .wd-san-photo {display:block!important;max-width:100%!important;max-height:130px!important;border-radius:10px;}
