@@ -1,2 +1,1 @@
-V1.14.3 — Refined Premium Cards
-Replace matching files in the repository. Do not upload this README. No gameplay or save changes.
+V1.15.0 preview patch. Based on V1.14.3 and prior local modules. Upload files to matching folders; version.json last. No save reset. Nine frame WebPs; Deep Sea, Mountains and Wetlands are adapted existing artwork, not final unique illustrations. Map uses existing chapter artwork tiles, not a seamless world illustration. Back up progress first. No live browser test.
