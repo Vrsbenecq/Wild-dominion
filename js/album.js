@@ -10,7 +10,7 @@ function albumRemember(){if(albumTab==='album'&&albumChapter>=0)try{localStorage
 function albumResumeData(){try{const r=JSON.parse(localStorage.getItem('wd.albumResume'));if(r&&Number.isInteger(r.chapter)&&(r.chapter===99||r.chapter>=0&&r.chapter<albumRegions.length)&&Number.isInteger(r.page)&&r.page>=0)return r;}catch(e){}return null;}
 function albumResume(){const r=albumResumeData();if(!r)return;albumChapter=r.chapter;albumPage=Math.floor(r.page*([4,8,12].includes(r.density)?r.density:8)/albumDensity);albumChapterOwned=albumChapterRarity='all';albumRender();}
 function albumBadges(a,n){const d=albumData();return `<div class="album-badges">${n&&isNewCard(make(a.id))?'<span>NEW</span>':''}${n>1?`<span>×${n}</span>`:''}${d.favorites.includes(a.id)?'<span aria-label="Favorite">★</span>':''}${d.wishlist.includes(a.id)?'<span aria-label="Wishlist">♥</span>':''}</div>`;}
-const albumRegions=[...expeditionRegions,['Desert','🦂'],['Wetlands','🐊']];
+const albumRegions=[...expeditionRegions];
 const albumEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function albumData(){let d=state.album;if(!d||typeof d!=='object'||Array.isArray(d))d=state.album={};for(const k of ['favorites','showcase','wishlist'])if(!Array.isArray(d[k]))d[k]=[];for(const k of ['claims','records','first'])if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={};return d;}
 function albumCounts(){const m=new Map();for(const c of state.cards)m.set(c.id,(m.get(c.id)||0)+1);return m;}
