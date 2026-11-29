@@ -3,7 +3,7 @@ const wdTrainCaps=[10,15,20,22,24,25,30,40,50],wdTrainBonus=[5,6,7,7.5,8,8,9,10,
 function wdXPThreshold(l){return 50*(l-1)*l;}
 function wdAnimalProgress(id){const p=state.animalProgress?.[id],cap=wdTrainCaps[species[id].rarity];return {xp:Math.min(wdXPThreshold(cap),Math.max(0,Number.isSafeInteger(p?.xp)?p.xp:0)),evo:Math.min(5,Math.max(0,Number.isSafeInteger(p?.evo)?p.evo:0))};}
 function wdAnimalLevel(id,xp=wdAnimalProgress(id).xp){let l=1;while(l<wdTrainCaps[species[id].rarity]&&xp>=wdXPThreshold(l+1))l++;return l;}
-function wdAnimalBonus(id,p=wdAnimalProgress(id)){const r=species[id].rarity;return Math.min(25,wdTrainBonus[r]*(wdAnimalLevel(id,p.xp)-1)/(wdTrainCaps[r]-1)+wdEvoBonus[p.evo]);}
+function wdAnimalBonus(id,p=wdAnimalProgress(id)){const r=species[id].rarity;return wdTrainBonus[r]*(wdAnimalLevel(id,p.xp)-1)/(wdTrainCaps[r]-1)+wdEvoBonus[p.evo];}
 function wdSetAnimal(id,p){if(!state.animalProgress||typeof state.animalProgress!=='object'||Array.isArray(state.animalProgress))state.animalProgress={};state.animalProgress[id]=p;}
 function wdAnimalXP(id,amount){const p=wdAnimalProgress(id);p.xp=Math.min(wdXPThreshold(wdTrainCaps[species[id].rarity]),p.xp+amount);wdSetAnimal(id,p);}
 function wdAIAnimal(id){return {...make(id),wdOpponent:true};}
