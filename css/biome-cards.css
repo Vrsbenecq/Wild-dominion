@@ -68,3 +68,27 @@
 .wd-map-terrain img{width:100%;height:100%;min-height:0;object-fit:cover;filter:brightness(.67);}
 .world-canvas .world-pin{width:29%;max-width:110px;min-width:0;font-size:clamp(10px,3vw,13px);padding:5px 2px;}
 .world-canvas .world-pin .pin-portrait{width:32px;height:32px;}
+/* 1.15.1 — compact spacing, artwork kept in dedicated gutters. */
+.card[data-biome]{padding:12px 12px 12px;gap:4px;min-height:0;background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--biome) 13%,#101c16),#101c16 68%);}
+.card[data-biome]>.wd-frame{border-width:13px 12px 15px;border-image-slice:17% 12% 18% 12%;opacity:1;}
+.card[data-biome] .card-top{padding:2px 0;background:transparent;}
+.card[data-biome] .card-name{flex:0 0 auto!important;min-height:0!important;}
+.card[data-biome] .card-name h3{margin:2px 0;line-height:1.15;}
+.card[data-biome] .wd-card-meta{margin:1px 0;}
+.card[data-biome] .stats{margin-top:3px;}
+.card[data-biome] .stats span{padding-block:3px;}
+.db-grid.db-full{grid-auto-rows:auto;}
+.db-grid .card[data-biome] .db-slot-footer{margin-top:auto;padding-top:4px;}
+.card[data-biome] .wd-inspect-name:focus-visible{outline:none!important;text-decoration:underline 2px var(--rarity);text-underline-offset:3px;}
+.card[data-biome].tier-7,.card[data-biome].tier-8{border-width:2px;box-shadow:0 0 9px color-mix(in srgb,var(--rarity) 55%,transparent),inset 0 0 8px color-mix(in srgb,var(--rarity) 20%,transparent);}
+.card[data-biome].tier-4{box-shadow:0 0 5px color-mix(in srgb,var(--rarity) 40%,transparent);}
+.db-compact .card[data-biome],.rk-mini .card[data-biome]{padding:8px;gap:3px;}
+.db-compact .card[data-biome]>.wd-frame,.rk-mini .card[data-biome]>.wd-frame{border-width:8px 6px;}
+.db-mini-grid .card[data-biome]{padding:2px;}
+.world-canvas{aspect-ratio:3/4!important;background:linear-gradient(135deg,#263d25,#0b3443 65%,#071b34)!important;}
+.wd-map-terrain{display:block;z-index:0;pointer-events:none;}
+.wd-map-terrain img{position:absolute;left:var(--x);top:var(--y);width:66%;height:49%;transform:translate(-50%,-50%);object-fit:cover;filter:brightness(.8);mask-image:radial-gradient(ellipse,#000 22%,#000c 43%,transparent 73%);}
+.world-path{z-index:1;}.world-path path{fill:none;stroke:#e5c477;stroke-width:.55;stroke-dasharray:1.5 1.5;stroke-linecap:round;}.world-path path.world-active{stroke:#ffe39a;stroke-width:.9;}
+.world-canvas .world-pin{z-index:2;width:23%;max-width:88px;padding:4px 2px;line-height:1.15;font-size:clamp(10px,2.8vw,12px);background:#10271feb;white-space:normal;min-height:0;}
+.world-canvas .world-pin .pin-portrait{width:29px;height:29px;margin-bottom:2px;}.world-canvas .world-pin small{font-size:10px;}.world-canvas .world-pin.locked{opacity:.94;filter:none;}
+.wd-region{gap:8px;padding:8px;margin:10px 0;}.wd-region img{width:48px;height:48px;}.wd-region div{min-width:0;}.wd-region h3{font-size:15px;}.wd-region p{font-size:11px;}.wd-region button{font-size:12px;min-height:40px;flex-shrink:0;}
