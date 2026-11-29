@@ -43,3 +43,28 @@
 @media(prefers-reduced-motion:reduce){.card[data-biome],.card[data-biome]>.wd-frame,#wd-card-inspector .wd-inspector-back{animation:none!important;}}
 #wd-card-inspector{box-sizing:border-box;width:min(94vw,480px);max-height:94dvh;overflow:auto;background:#13251d;color:#edf3ee;border:1px solid #d5b36b;border-radius:18px;padding:16px}#wd-card-inspector::backdrop{background:#000c}#wd-card-inspector .wd-inspector-head,#wd-card-inspector .wd-inspector-actions{display:flex;gap:8px;align-items:center;justify-content:space-between}#wd-card-inspector h2{font-size:20px;margin:8px 0;color:#e5c477}#wd-card-inspector .wd-inspector-front{max-width:320px;margin:12px auto}#wd-card-inspector .wd-inspector-back{padding:14px;background:#203529;border-radius:12px;margin:12px 0}#wd-card-inspector [hidden]{display:none!important}#wd-card-inspector .wd-inspector-actions button{flex:1}#wd-card-inspector .wd-inspector-back p{line-height:1.5}#wd-card-inspector .wd-inspector-back dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}#wd-card-inspector dd{margin:0;color:#e5c477;text-align:right}#wd-card-inspector .wd-inspector-back{animation:wd-flip-in .25s ease-out}@keyframes wd-flip-in{from{transform:rotateY(35deg);opacity:.3}to{transform:none;opacity:1}}
 #wd-card-inspector{width:min(100%,560px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);margin:auto;padding:16px;overscroll-behavior:contain}#wd-card-inspector .wd-inspector-head{position:sticky;top:0;background:#13251d;z-index:2}#wd-card-inspector .wd-inspector-actions{position:sticky;bottom:0;background:#13251d;padding-top:8px}#wd-card-inspector .wd-inspector-front{max-width:340px}#wd-card-inspector .card-name h3{font-size:20px}
+
+/* Premium artwork confined to frame gutters; no image overlay. */
+.card[data-biome="savanna"]{--frame-art:url(../assets/biomes/savanna.webp)}
+.card[data-biome="forest"]{--frame-art:url(../assets/biomes/forest.webp)}
+.card[data-biome="jungle"]{--frame-art:url(../assets/biomes/jungle.webp)}
+.card[data-biome="desert"]{--frame-art:url(../assets/biomes/desert.webp)}
+.card[data-biome="ocean"]{--frame-art:url(../assets/biomes/ocean.webp)}
+.card[data-biome="arctic"]{--frame-art:url(../assets/biomes/arctic.webp)}
+.card[data-biome="deep-sea"]{--frame-art:url(../assets/biomes/deep-sea.webp)}
+.card[data-biome="mountains"]{--frame-art:url(../assets/biomes/mountains.webp)}
+.card[data-biome="wetlands"]{--frame-art:url(../assets/biomes/wetlands.webp)}
+ .card[data-biome="deep-sea"]{--biome:#a9a0ff}
+.card[data-biome]{padding:15px 13px 18px;border-color:var(--rarity);box-shadow:0 0 5px color-mix(in srgb,var(--rarity) 35%,transparent);}
+.card[data-biome]>.wd-frame{inset:0;z-index:-1;border:solid transparent;border-width:16px 11px 20px;border-image:var(--frame-art) 24% 20% 27% 20% stretch;opacity:.94;animation:none!important;}
+.card[data-biome]>.wd-frame::before,.card[data-biome]>.wd-frame::after{display:none;content:none;}
+.card[data-biome] .card-top,.card[data-biome] .card-name,.card[data-biome] .stats,.card[data-biome] .card-action{position:relative;z-index:1;}
+.card[data-biome] .card-top{background:#14251de8;border-radius:5px;padding:2px;}
+.card[data-biome] .art{z-index:1;}
+.db-compact .card[data-biome],.rk-mini .card[data-biome]{padding:9px 8px 10px;}
+.db-compact .card[data-biome]>.wd-frame,.rk-mini .card[data-biome]>.wd-frame{border-width:9px 6px 10px;}
+.world-canvas{aspect-ratio:3/4!important;background:#10271f!important;isolation:isolate;}
+.wd-map-terrain{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);overflow:hidden;z-index:-1;}
+.wd-map-terrain img{width:100%;height:100%;min-height:0;object-fit:cover;filter:brightness(.67);}
+.world-canvas .world-pin{width:29%;max-width:110px;min-width:0;font-size:clamp(10px,3vw,13px);padding:5px 2px;}
+.world-canvas .world-pin .pin-portrait{width:32px;height:32px;}
