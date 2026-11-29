@@ -129,3 +129,10 @@
 /* Keep the rating and copy count above the transparent frame. */
 .card[data-biome] .art .overall,.card[data-biome] .art .copies{z-index:5!important;}
 .card[data-biome] .wd-card-meta{flex-wrap:wrap;}
+
+/* V1.18.1: reserve an in-flow card canvas in deck grids (including WebKit). */
+.db-grid,.db-preview-grid,.db-mini-grid{grid-auto-rows:auto!important;align-items:start!important;}
+:is(.db-grid,.db-preview-grid,.db-mini-grid,.db-detail) .card[data-biome]{width:100%!important;align-self:start!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;}
+:is(.db-grid,.db-preview-grid,.db-mini-grid,.db-detail) .card[data-biome]::before{content:""!important;display:block!important;position:static!important;width:100%!important;height:0!important;padding-top:153.666667%!important;pointer-events:none;background:none!important;animation:none!important;}
+.db-mini-grid .card[data-biome]>.art{display:block!important;}
+.db-mini-grid .card[data-biome]>.wd-frame{display:block!important;}
