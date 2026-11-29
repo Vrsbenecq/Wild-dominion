@@ -125,3 +125,7 @@
 .card[data-biome="mountains"]>.card-name{top:62%;}.card[data-biome="mountains"]>.stats{top:73%;}
 .db-compact .card[data-biome]>.stats,.db-preview-grid .card[data-biome]>.stats,.rk-mini .card[data-biome]>.stats{display:none!important;}
 .db-mini-grid .card[data-biome]>.wd-frame{display:block!important;}
+
+/* Keep the rating and copy count above the transparent frame. */
+.card[data-biome] .art .overall,.card[data-biome] .art .copies{z-index:5!important;}
+.card[data-biome] .wd-card-meta{flex-wrap:wrap;}
