@@ -1,29 +1,11 @@
 'use strict';
 (()=>{
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const id=q=>typeof q==='number'?q:q.id;
- window.wdCinematicCommit=function(ctx,c,index){
-  const root=document.documentElement, speed=window.wdBattlePolish.speed();
-  const snapshot=window.wdResultsBefore(ctx,c);
-  if(speed==='instant'||root.classList.contains('wd-no-animation')||window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.wdResultsResolve(ctx,index);window.wdBattlePolish.play(ctx.m.w>snapshot.w?"win":"loss");window.wdResultsAfter(snapshot)?.();return;}
-  const m=ctx.m, stat=m.stat, hab=ctx.hab, oldW=m.w, oldL=m.l, before=m.ai.slice(), playerHTML=card(c), x=rating(c,stat,hab);
-  // Resolve and save exactly once using the original engine, before presentation.
-  window.wdResultsResolve(ctx,index);
-  const finish=window.wdResultsAfter(snapshot);
-  if(m.w+m.l!==oldW+oldL+1)return;
-  const remaining=m.ai.map(id), removed=before.find(q=>{const k=remaining.indexOf(id(q));if(k<0)return true;remaining.splice(k,1);return false;});
-  if(removed===undefined){finish?.();return;}
-  const a=ctx.mode==='ranked'?make(removed):removed, y=rating(a,stat,hab), win=m.w>oldW;
-  const d=document.createElement('dialog');d.className='wd-cinema';d.setAttribute('aria-label','Battle round result');
-  const side=(q,html,value,label)=>`<div class="wd-cinema-side"><small>${label}</small><div class="wd-cinema-card">${html}</div><strong class="wd-cinema-value">${value}</strong><small class="wd-cinema-hab">${species[q.id].habitat===hab?'Habitat +10%':'No habitat bonus'}</small></div>`;
-  d.innerHTML=`<div class="wd-cinema-head"><span>ROUND ${ctx.round} · ${esc(stats[stat])}</span><button type="button" data-skip>Skip ›</button></div><div class="wd-cinema-score"><b data-you>${oldW}</b><span>VS</span><b data-ai>${oldL}</b></div><div class="wd-cinema-field">${side(c,playerHTML,x,'YOU')}${side(a,card(a),y,'OPPONENT')}<div class="wd-cinema-impact" aria-hidden="true">✦</div></div><div class="wd-cinema-result" role="status">${win?'ROUND WON':'ROUND LOST'}${x===y?' · TIEBREAK':''}</div>`;
-  d.dataset.winner=win?'you':'ai'; if(speed==='fast')d.classList.add('wd-cinema-fast');
-  document.body.append(d);let timer,scoreTimer,clashTimer;const close=()=>{if(d.open)d.close();};
-  d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(scoreTimer);clearTimeout(clashTimer);d.remove();finish?.();},{once:true});d.querySelector('[data-skip]').onclick=close;
-  try{d.showModal();}catch(e){d.remove();finish?.();return;}
-  window.wdBattlePolish.play("reveal");
-  clashTimer=setTimeout(()=>window.wdBattlePolish.play("clash"),speed==='fast'?360:750);
-  scoreTimer=setTimeout(()=>{window.wdBattlePolish.play(win?"win":"loss");d.querySelector('[data-you]').textContent=m.w;d.querySelector('[data-ai]').textContent=m.l;d.classList.add('wd-cinema-scored');},speed==='fast'?480:1100);
-  timer=setTimeout(close,speed==='fast'?950:1900);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const id=q=>typeof q==='number'?q:q.id;
+ window.wdCinematicCommit=function(ctx,c,index){const el=app.querySelector('.wd-arena');if(!el)return;const speed=window.wdBattlePolish.speed(),b=window.wdResultsBefore(ctx,c),m=ctx.m;let finish,done=false,timers=[];window.wdArenaLock(true);el.querySelectorAll('button').forEach(q=>q.disabled=true);
+ const end=()=>{if(done)return;done=true;timers.forEach(clearTimeout);document.removeEventListener('visibilitychange',hidden);window.wdArenaLock(false);render();finish?.();};const hidden=()=>{if(document.hidden)end();};
+ try{window.wdResultsResolve(ctx,index);finish=window.wdResultsAfter(b);if(m.w+m.l!==b.w+b.l+1){end();return;}const left=m.ai.map(id),removed=b.ai.find(q=>{const i=left.indexOf(id(q));if(i<0)return true;left.splice(i,1);return false;});if(removed===undefined||speed==='instant'){window.wdBattlePolish.play(m.w>b.w?'win':'loss');end();return;}const a=ctx.mode==='ranked'?make(id(removed)):removed,win=m.w>b.w,y=rating(a,b.stat,b.hab),field=el.querySelector('.wd-arena-field');
+ el.classList.add('wd-in-combat');el.style.setProperty('--pace',speed==='fast'?'.5':'1');el.dataset.winner=win?'you':'ai';const side=(q,html,v,label)=>`<div class="wd-arena-side"><small>${label}</small><div class="wd-arena-preview">${html}</div><b>${v}</b><small>${window.wdArenaBonus(q,b.stat,b.hab)}</small></div>`;field.innerHTML=side(c,b.cardHTML,b.x,'YOU')+side(a,card(a),y,'OPPONENT')+'<div class="wd-inline-impact">✦</div><div class="wd-inline-result" role="status"></div>';const btn=el.querySelector('[data-commit]');btn.disabled=false;btn.textContent='Skip animation';btn.onclick=end;window.wdBattlePolish.play('reveal');const pace=speed==='fast'?.5:1;
+ timers.push(setTimeout(()=>{field.classList.add('wd-clashing');window.wdBattlePolish.play('clash');},750*pace),setTimeout(()=>{el.classList.add('wd-scored');field.querySelector('.wd-inline-result').textContent=(win?'ROUND WON':'ROUND LOST')+(b.x===y?' · TIEBREAK':'');el.querySelector('[data-you]').textContent=m.w;el.querySelector('[data-ai]').textContent=m.l;el.querySelectorAll('.wd-arena-score div').forEach((d,i)=>d.querySelectorAll('i').forEach((dot,j)=>dot.classList.toggle('won',j<(i?m.l:m.w))));window.wdBattlePolish.play(win?'win':'loss');},1100*pace),setTimeout(end,1900*pace));document.addEventListener('visibilitychange',hidden);
+ }catch(e){console.error('Battle presentation',e);end();}
  };
 })();
