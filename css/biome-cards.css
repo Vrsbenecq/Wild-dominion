@@ -139,3 +139,13 @@
 
 /* V1.18.3: rarity-colored deck slot labels. */
 .card[data-biome]>.db-slot-footer>span{color:var(--rarity)!important;font-weight:800;text-shadow:0 1px 2px #000,0 0 4px #000;}
+
+/* V1.18.4: independent photo and badge layers. */
+.card[data-biome]>.art,.card[data-biome]>.art:has(.overall){z-index:auto!important;isolation:auto!important;transform:none!important;filter:none!important;opacity:1!important;contain:none!important;clip-path:none!important;mask:none!important;}
+.card[data-biome]>.art img,.card[data-biome]>.art .animal-icon{position:relative;z-index:1!important;}
+.card[data-biome]>.art .overall,.card[data-biome]>.art .copies{z-index:3!important;}
+/* Album owns its own quantity overlay; retain copies elsewhere. */
+.album-badges~.card .copies,.card[data-biome]:has(~ .album-badges) .copies,.card[data-biome]:has(.album-badges) .copies{display:none!important;}
+/* Safe-area portrait override; preserve the complete original photograph. */
+.card[data-biome]>.art:has(img[src*="caracal.webp"]){background:#6b5136!important;}
+.card[data-biome]>.art img[src*="caracal.webp"],.card[data-biome][data-inspect-id="70"]>.art img{object-fit:contain!important;object-position:50% 50%!important;width:86%!important;height:78%!important;position:absolute!important;left:7%!important;top:4%!important;transform:none!important;}
