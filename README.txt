@@ -1,1 +1,2 @@
-V1.14.2 — patch for V1.14.1. Upload index.html and version.json to root, css/biome-cards.css to css, three JS files to js, eight SVG files to assets/biomes. Replace existing files. No save or animal data changes. Conservation status shown only when present in roster. Test on iPhone after deployment. Tap card or name to inspect; photograph retains existing viewer.
+V1.14.3 — Refined Premium Cards
+Replace matching files in the repository. Do not upload this README. No gameplay or save changes.
