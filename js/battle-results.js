@@ -8,7 +8,7 @@
  const oldResult=rkResultDialog,oldPromotion=rkPromotion;let capturing=false;
  rkResultDialog=function(h){if(!capturing)return oldResult(h);};
  rkPromotion=function(h){if(!capturing)return oldPromotion(h);};
- window.wdResultsBefore=function(ctx,c){return {ctx,c,stat:ctx.m.stat,hab:ctx.hab,w:ctx.m.w,l:ctx.m.l,ai:ctx.m.ai.slice(),coins:state.coins,x:rating(c,ctx.m.stat,ctx.hab),cardHTML:card(c)};};
+ window.wdResultsBefore=function(ctx,c){return {ctx,c,stat:ctx.m.stat,hab:ctx.hab,w:ctx.m.w,l:ctx.m.l,ai:ctx.m.ai.slice(),coins:state.coins,x:rating(c,ctx.m.stat,ctx.hab),cardHTML:window.wdRoundCard(c,ctx.m.stat)};};
  window.wdResultsResolve=function(ctx,index){capturing=true;try{return ctx.commit(index);}finally{capturing=false;}};
  window.wdResultsAfter=function(b){const {ctx,c,stat,hab}=b,m=ctx.m;if(m.w+m.l!==b.w+b.l+1)return null;
  const left=m.ai.map(id),removed=b.ai.find(q=>{const k=left.indexOf(id(q));if(k<0)return true;left.splice(k,1);return false;});if(removed===undefined)return null;
