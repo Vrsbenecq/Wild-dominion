@@ -1,0 +1,14 @@
+/* Battle-only mobile polish; no global card overrides. */
+.wd-arena button,.wd-cinema button,.wd-results button,.wd-arena-inspect button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wd-arena-actions button{min-height:56px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+.wd-arena-hand{overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-padding-inline:4px}
+.wd-arena-hand button:focus-visible,.wd-arena-actions button:focus-visible,.wd-cinema button:focus-visible,.wd-results button:focus-visible{outline:2px solid #ffe09a;outline-offset:2px}
+.wd-arena-hand button[aria-pressed=true]{background:#263e2e}
+.wd-cinema,.wd-results,.wd-arena-inspect{max-height:85vh;max-height:85dvh;overscroll-behavior:contain;overflow-y:auto}
+.wd-cinema-head button,.wd-results-done{min-height:48px;min-width:48px}
+.wd-cinema-card{isolation:isolate}
+@media(max-width:380px){.wd-arena{gap:7px}.wd-arena-field{gap:6px;padding:6px}.wd-arena-preview,.wd-arena-back{max-width:125px}.wd-arena-actions{gap:5px;padding:5px}.wd-arena-actions button{font-size:13px}.wd-cinema,.wd-results{padding:10px}.wd-cinema-field{gap:6px}}
+html.wd-lite-photos .wd-cinema-card,html.wd-lite-photos .wd-cinema-impact{filter:none!important;text-shadow:none!important}
+html.wd-no-animation .wd-results *,html[data-wd-speed=instant] .wd-results *{animation:none!important;transition:none!important}
+html[data-wd-speed=fast] .wd-results[open] .wd-results-emblem{animation-duration:.22s}
+@media(prefers-reduced-motion:reduce){.wd-arena *,.wd-cinema *,.wd-results *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
