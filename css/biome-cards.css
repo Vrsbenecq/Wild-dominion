@@ -108,9 +108,9 @@
 .card[data-biome]>.art{position:absolute!important;inset:12% 6% 39% 6%!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;z-index:1!important;border:0!important;border-radius:0!important;margin:0!important;overflow:visible!important;}
 .card[data-biome]>.art img{width:100%!important;height:100%!important;object-fit:cover!important;}
 .card[data-biome]>.card-top{position:absolute!important;top:6%;left:10%;right:10%;z-index:4!important;display:flex;justify-content:space-between;color:var(--rarity);font-size:5.5cqw!important;text-shadow:0 1px 3px #000,0 0 5px #000;}
-.card[data-biome] .art .overall{position:absolute!important;top:8%!important;left:5%!important;width:25cqw!important;height:28cqw!important;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--rarity)!important;border:0!important;clip-path:polygon(50% 0,94% 14%,94% 61%,82% 80%,50% 100%,18% 80%,6% 61%,6% 14%)!important;color:var(--rarity)!important;font-size:10cqw!important;font-weight:900;isolation:isolate;padding:0!important;}
+.card[data-biome] .art .overall{position:absolute!important;top:8%!important;left:5%!important;width:17.5cqw!important;height:19.6cqw!important;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--rarity)!important;border:0!important;clip-path:polygon(50% 0,94% 14%,94% 61%,82% 80%,50% 100%,18% 80%,6% 61%,6% 14%)!important;color:var(--rarity)!important;font-size:7cqw!important;font-weight:900;isolation:isolate;padding:0!important;}
 .card[data-biome] .overall:before{content:'';position:absolute;inset:2px;background:#171622;clip-path:inherit;z-index:-1;}
-.card[data-biome] .overall small{font-size:4.5cqw!important;margin:0!important;color:inherit!important;}
+.card[data-biome] .overall small{font-size:3.2cqw!important;margin:0!important;color:inherit!important;}
 .card[data-biome]>.art:has(.overall){z-index:1!important;}
 .card[data-biome]>.card-name{position:absolute!important;top:59%;left:11%;right:11%;z-index:4!important;margin:0!important;padding:0!important;}
 .card[data-biome] .card-name h3{font-size:7cqw!important;line-height:1.05!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0 0 2px!important;color:white;text-shadow:0 1px 3px #000;}
@@ -136,3 +136,6 @@
 .db-frame-cell::before{content:"";display:block;padding-top:153.666667%;}
 .db-frame-cell>.card[data-biome]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;visibility:visible!important;opacity:1!important;}
 .db-detail>.db-frame-cell{max-width:320px;margin:auto;}
+
+/* V1.18.3: rarity-colored deck slot labels. */
+.card[data-biome]>.db-slot-footer>span{color:var(--rarity)!important;font-weight:800;text-shadow:0 1px 2px #000,0 0 4px #000;}
