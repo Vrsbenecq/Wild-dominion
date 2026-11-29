@@ -12,7 +12,7 @@
  window.wdResultsResolve=function(ctx,index){capturing=true;try{return ctx.commit(index);}finally{capturing=false;}};
  window.wdResultsAfter=function(b){const {ctx,c,stat,hab}=b,m=ctx.m;if(m.w+m.l!==b.w+b.l+1)return null;
  const left=m.ai.map(id),removed=b.ai.find(q=>{const k=left.indexOf(id(q));if(k<0)return true;left.splice(k,1);return false;});if(removed===undefined)return null;
- const a=ctx.mode==='ranked'?wdAIAnimal(id(removed)):{...removed,wdOpponent:true};const rows=histories.get(m)||(ctx.mode==='ranked'?(m.rounds||[]).slice(0,-1).map(r=>({c:make(r.player),a:make(r.ai),x:r.x,y:r.y,stat:r.stat,hab:r.hab,win:r.win,html:card(make(r.player))})):[]);rows.push({c,a,x:b.x,y:rating(a,stat,hab),stat,hab,win:m.w>b.w,html:b.cardHTML});histories.set(m,rows);
+ const a=ctx.mode==='ranked'?wdRankEnemy(m,id(removed)):{...removed,wdOpponent:true};const rows=histories.get(m)||(ctx.mode==='ranked'?(m.rounds||[]).slice(0,-1).map(r=>({c:make(r.player),a:make(r.ai),x:r.x,y:r.y,stat:r.stat,hab:r.hab,win:r.win,html:card(make(r.player))})):[]);rows.push({c,a,x:b.x,y:rating(a,stat,hab),stat,hab,win:m.w>b.w,html:b.cardHTML});histories.set(m,rows);
  if(m.w!==3&&m.l!==3)return null;
  const h=ctx.mode==='ranked'?rk().result:null;
  const coins=state.coins-b.coins;return ()=>show(ctx,m,rows,coins,h);

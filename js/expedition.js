@@ -5,7 +5,7 @@ const deepNames=new Set(['Goblin Shark','Frilled Shark','Greenland Shark','Giant
 let expeditionRegion=0, expeditionMatch=null;
 function expeditionProgress(){let p=state.expedition;if(!p||!Number.isInteger(p.cleared)||p.cleared<0||p.cleared>90) p=state.expedition={cleared:0};return p;}
 function expeditionPool(r){let h=expeditionRegions[r][0];return species.filter(a=>h==='Deep Sea'?deepNames.has(a.name):a.habitat===h&&(h!=='Ocean'||!deepNames.has(a.name))).sort((a,b)=>overall(wdAIAnimal(a.id))-overall(wdAIAnimal(b.id))||a.id-b.id);}
-function expeditionTeam(r,s){const pool=expeditionPool(r), end=Math.min(pool.length-1,5+Math.round((pool.length-6)*(r*10+s-1)/89));return pool.slice(end-5,end+1).map(a=>wdAIAnimal(a.id));}
+function expeditionTeam(r,s){const pool=expeditionPool(r), end=Math.min(pool.length-1,5+Math.round((pool.length-6)*(r*10+s-1)/89));return pool.slice(end-5,end+1).map(a=>wdEnemyCard(a.id,wdEnemyUpgrade(a.id,Math.min(1,(r*10+s-1)/89+(s===10?.15:0)),Math.min(5,Math.floor((r*10+s-1)/18)+(s===10?1:0)))));}
 function expeditionReward(r,s){return 100+25*r+15*s+(s===10?250:0);}
 function expeditionStart(r,s){if(expeditionMatch&&!expeditionMatch.done)return;const n=r*10+s;if(!Number.isInteger(r)||!Number.isInteger(s)||r<0||r>=expeditionRegions.length||s<1||s>10||n>expeditionProgress().cleared+1||state.deck.length!==6)return;const player=state.deck.map(k=>state.cards.find(c=>key(c)===k));if(player.some(c=>!c))return;expeditionMatch={owner:state,r,s,player,ai:expeditionTeam(r,s),w:0,l:0,round:1,stat:Math.floor(Math.random()*6),done:false,log:'',reward:0};render();}
 function expeditionHab(m){return m.r===6?'Ocean':expeditionRegions[m.r][0];}
