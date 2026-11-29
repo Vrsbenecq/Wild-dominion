@@ -147,3 +147,7 @@
 .card[data-biome] > .overall.wd-rating-overlay { position:absolute!important; inset:16% auto auto 11%!important; z-index:10!important; display:flex!important; width:17.5cqw!important; height:19.6cqw!important; font-size:7cqw!important; padding:0!important; margin:0!important; transform:none!important; opacity:1!important; visibility:visible!important; pointer-events:none; }
 .card[data-biome] > .overall.wd-rating-overlay small { font-size:3.2cqw!important; }
 .wd-lite-photos .card[data-biome] > .art > img.animal-photo { display:none!important; }
+
+/* V1.18.7: species-only focal points; no geometry or layering changes. */
+.card[data-biome] > .art > img.animal-photo[src*="/caracal.webp"] { object-position:50% 90%!important; }
+.card[data-biome] > .art > img.animal-photo[src*="/zebra-shark.webp"] { object-position:0% 42%!important; }
