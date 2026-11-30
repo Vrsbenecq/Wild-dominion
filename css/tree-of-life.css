@@ -16,3 +16,6 @@ body.wd-hub-active{background:#07180f url('../assets/ascension/forest.webp') cen
 @keyframes wd-ready{50%{filter:drop-shadow(0 0 5px var(--node));}}
 .wd-asc-reduced .wd-discovered,.wd-asc-reduced .wd-discovery-link,.wd-asc-reduced .wd-asc-node{animation:none!important;}
 @media(prefers-reduced-motion:reduce){.wd-discovered,.wd-discovery-link,.wd-asc-node.available>circle{animation:none!important;}}
+
+/* V1.25.1 */
+.wd-asc-node.owned{filter:drop-shadow(0 0 5px var(--node))}.wd-asc-node.owned text:first-of-type{fill:#fff0ce}.wd-asc-node.maxed{filter:drop-shadow(0 0 7px #e8c66c)}.wd-branch-mini{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:10px;color:#c5d5c7;margin:5px 0}.wd-branch-mini progress{width:65px;height:7px;accent-color:var(--skill-color)}.wd-branch-mini small{grid-column:1/-1;font-size:10px;color:var(--skill-color)}#wd-bulk-confirm{box-sizing:border-box;width:min(90vw,360px);border:1px solid #c5a45e;border-radius:16px;background:#10291e;color:#f1e4c1;padding:18px}#wd-bulk-confirm h2{color:#e8c779;margin:0 0 10px}#wd-bulk-confirm::backdrop{background:#0009}#wd-bulk-confirm button{flex:1}#wd-bulk-confirm .wd-asc-row{display:flex;gap:8px}.wd-asc-reduced .wd-asc-node.owned{filter:none}
