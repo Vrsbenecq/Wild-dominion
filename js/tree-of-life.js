@@ -30,7 +30,7 @@ function wdBoost(n,k){return Math.round(n*(1+wdEffect(k)/100));}
 function wdDiscount(n){return Math.max(1,Math.ceil(n*(1-Math.min(35,wdEffect('discount'))/100)));}
 function wdLuck(rates,luck){const a=rates.map((v,i)=>v*(1+luck*i/800)),sum=a.reduce((a,b)=>a+b,0);return a.map(v=>sum?v*100/sum:0);}
 const wdColors=['#e47765','#77a9ee','#e5bd60','#83c981','#55c7c0','#b79ae8','#f5d38a'];
-let wdSelected='b0-0',wdFilter='all',wdQuery='',wdView=wdFitView();
+let wdSelected='b0-0',wdFilter='all',wdQuery='',wdView={x:0,y:0,z:.88};
 function wdTreeOpen(){go('Tree of Life');}
 // Stable organic layout: irregular seed positions with collision relaxation.
 const wdWorldBounds={left:-700,top:-1400,right:2700,bottom:3400};
